@@ -1,0 +1,176 @@
+:root {
+  --bg1: #1d1b4b;
+  --bg2: #4b2c83;
+  --text: #fff;
+  --muted: rgba(255, 255, 255, 0.75);
+  --panel: rgba(255, 255, 255, 0.13);
+  --accent: #ffcf4a;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: linear-gradient(160deg, var(--bg1), var(--bg2));
+  background-attachment: fixed;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+button { font: inherit; color: inherit; }
+
+.game {
+  min-height: 100%;
+  width: min(100%, 520px);
+  margin: 0 auto;
+  padding: 12px 10px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.game__header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.game__header h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 6vw, 2.1rem);
+  letter-spacing: 2px;
+}
+
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  color: inherit;
+  font-size: 1.3rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.icon-btn:hover, .icon-btn:focus-visible { background: rgba(255, 255, 255, 0.28); outline: none; }
+
+/* ---------- Anzeige ---------- */
+.hud {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+.hud__item {
+  display: flex;
+  flex-direction: column;
+  padding: 5px 4px;
+  border-radius: 12px;
+  background: var(--panel);
+  text-align: center;
+}
+.hud__label { font-size: .68rem; text-transform: uppercase; opacity: .8; }
+.hud__value { font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---------- Spielfeld ---------- */
+.playfield {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+.board {
+  display: block;
+  border-radius: 12px;
+  background: rgba(10, 8, 40, 0.55);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  touch-action: none;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  background: var(--panel);
+}
+.side__label { font-size: .65rem; text-transform: uppercase; opacity: .8; }
+.mini { width: 56px; height: 56px; }
+.mini--tall { height: 154px; }
+
+/* ---------- Steuerknöpfe ---------- */
+.controls {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+.ctl {
+  height: 52px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--panel);
+  font-size: 1.35rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+.ctl:active, .ctl.is-down { background: rgba(255, 255, 255, 0.3); }
+.ctl--accent { background: var(--accent); color: #2a1f00; }
+.ctl--accent:active { filter: brightness(0.9); background: var(--accent); }
+.ctl--wide { grid-column: 1 / -1; font-size: 1rem; font-weight: 700; height: 44px; }
+
+.help {
+  margin: 0;
+  font-size: .8rem;
+  line-height: 1.45;
+  color: var(--muted);
+  text-align: center;
+}
+
+.help--keys { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .controls, .help--touch { display: none; }
+  .help--keys { display: block; }
+}
+
+/* ---------- Overlay ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(10, 8, 40, 0.7);
+  z-index: 10;
+}
+.overlay.hidden { display: none; }
+.overlay__box {
+  width: min(100%, 340px);
+  padding: 24px;
+  border-radius: 18px;
+  background: #2f2a6e;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+.overlay__box h2 { margin: 0 0 8px; font-size: 1.6rem; }
+.overlay__box p { margin: 0 0 18px; color: var(--muted); line-height: 1.4; }
+.btn {
+  padding: 10px 26px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #2a1f00;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn:hover, .btn:focus-visible { filter: brightness(1.08); outline: none; }
