@@ -17,6 +17,7 @@ Einstieg: `index.html` im Browser öffnen.
 | Farben sortieren | `SortierGame/` |
 | Schrauben-Puzzle | `SchraubenGame/` |
 | Solitär (Klondike, Spider, FreeCell) | `SolitaerGame/` |
+| Blocksturz | `BlocksturzGame/` |
 
 ## Neues Spiel hinzufügen
 
@@ -104,3 +105,11 @@ Zwei Spezial-Bonbons miteinander getauscht ergeben eine verstärkte Kombination.
 - **FreeCell**: Alle Karten offen, 4 freie Zellen. Wie viele Karten auf einmal verschoben werden dürfen, hängt von den freien Zellen und leeren Spalten ab. Sichere Karten wandern automatisch auf die Ablage.
 - Hilfen: unbegrenztes Zurück (`Strg+Z`) und Tipp (`H`). Spielstand, Bestzeit und Gewinnquote werden je Variante im Browser gespeichert.
 
+## Blocksturz – Regeln
+
+- Blöcke aus je vier Feldern fallen in ein Feld von 10 × 20. Drehen und verschieben, bis sie passen; volle Reihen verschwinden.
+- Alle sieben Formen kommen gemischt in Siebenerrunden, so fehlt keine Form lange. Vorschau auf die nächsten drei, ein Block kann gehalten werden (einmal pro Block).
+- Ein Schatten zeigt, wo der Block landet. Liegt er auf, bleibt kurz Zeit zum Nachschieben.
+- Punkte: 1 / 3 / 5 / 8 × 100 × Level für 1 / 2 / 3 / 4 Reihen auf einmal, dazu Punkte fürs schnelle Fallenlassen. Alle 10 Reihen steigt das Level, dann fällt es schneller.
+- Tastatur: ← → bewegen, ↑ oder `X` drehen, `Z`/`Y` gegen den Uhrzeigersinn, ↓ schneller, Leertaste fallen lassen, `C` halten, `P` Pause.
+- Handy: Knöpfe unter dem Feld oder wischen (seitlich bewegen, schnell nach unten fallen lassen, tippen dreht). Der Rekord wird im Browser gespeichert.

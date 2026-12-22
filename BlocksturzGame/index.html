@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="Description" content="Blocksturz – fallende Blöcke drehen, Reihen füllen und abräumen">
+<link rel="stylesheet" href="style.css">
+<title>Blocksturz</title>
+</head>
+<body>
+  <main class="game">
+    <header class="game__header">
+      <a href="../index.html" class="icon-btn" title="Alle Spiele" aria-label="Alle Spiele">←</a>
+      <h1>Blocksturz</h1>
+      <button id="pause-btn" class="icon-btn" title="Pause (P)" aria-label="Pause">⏸</button>
+    </header>
+
+    <section class="hud">
+      <div class="hud__item"><span class="hud__label">Punkte</span><span id="score" class="hud__value">0</span></div>
+      <div class="hud__item"><span class="hud__label">Level</span><span id="level" class="hud__value">1</span></div>
+      <div class="hud__item"><span class="hud__label">Reihen</span><span id="lines" class="hud__value">0</span></div>
+      <div class="hud__item"><span class="hud__label">Rekord</span><span id="best" class="hud__value">0</span></div>
+    </section>
+
+    <div class="playfield">
+      <aside class="side">
+        <span class="side__label">Halten</span>
+        <canvas id="hold" class="mini" width="80" height="80" aria-label="Gehaltener Block"></canvas>
+      </aside>
+      <canvas id="board" class="board" aria-label="Spielfeld"></canvas>
+      <aside class="side">
+        <span class="side__label">Nächste</span>
+        <canvas id="next" class="mini mini--tall" width="80" height="220" aria-label="Nächste Blöcke"></canvas>
+      </aside>
+    </div>
+
+    <div class="controls" aria-label="Steuerung">
+      <button class="ctl" data-action="hold" aria-label="Halten">⇄</button>
+      <button class="ctl" data-action="left" aria-label="Links">◀</button>
+      <button class="ctl" data-action="down" aria-label="Schneller fallen">▼</button>
+      <button class="ctl" data-action="right" aria-label="Rechts">▶</button>
+      <button class="ctl ctl--accent" data-action="rotate" aria-label="Drehen">⟳</button>
+      <button class="ctl ctl--wide" data-action="drop" aria-label="Fallen lassen">⤓ Fallen lassen</button>
+    </div>
+
+    <p class="help help--keys">
+      ← → bewegen · ↑ oder X drehen · Z gegen den Uhrzeigersinn · ↓ schneller ·
+      Leertaste fallen lassen · C halten · P Pause
+    </p>
+    <p class="help help--touch">
+      Wischen: seitlich bewegen · nach unten fallen lassen · tippen dreht
+    </p>
+
+    <div id="overlay" class="overlay">
+      <div class="overlay__box">
+        <h2 id="overlay-title">Blocksturz</h2>
+        <p id="overlay-text">Füll ganze Reihen mit Blöcken – volle Reihen verschwinden. Je höher das Level, desto schneller fällt es.</p>
+        <button id="overlay-btn" class="btn">Los geht’s</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
