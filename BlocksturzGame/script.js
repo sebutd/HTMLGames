@@ -385,7 +385,7 @@ function resize() {
   const sides = 2 * (64 + 8);
   const touch = !matchMedia("(hover: hover) and (pointer: fine)").matches;
   const availH = window.innerHeight - (touch ? 312 : 190);
-  cell = Math.floor(Math.max(14, Math.min((gameW - sides) / COLS, availH / ROWS, 32)));
+  cell = Math.floor(Math.max(12, Math.min((gameW - sides) / COLS, availH / ROWS, 32)));
   const dpr = window.devicePixelRatio || 1;
   boardCanvas.style.width = COLS * cell + "px";
   boardCanvas.style.height = ROWS * cell + "px";
